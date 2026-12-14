@@ -19,16 +19,24 @@ const LARGEUR_ORDINATEUR = 700; // même valeur que la media query du CSS
 
 // ===== TODO 1 : OBSERVER LE DÉFILEMENT =====
 // Écoutez l'événement « scroll » de window et affichez window.scrollY dans la console.
-
+window.addEventListener('scroll', ()=> {
+   console.log(window.scrollY);
+});
 
 // ===== TODO 2 : LE BOUTON « RETOUR EN HAUT » APPARAÎT =====
 // Écrivez une fonction majBoutonRetourHaut() qui retire la classe « cache »
 // quand window.scrollY dépasse SEUIL_BOUTON, et la remet sinon.
-
-
+function majBoutonRetourHaut() {
+   boutonRetourHaut.classList.toggle('cache' , window.scrollY <=SEUIL_BOUTON);
+}
+window.addEventListener('scroll' , ()=> {
+   majBoutonRetourHaut();
+})
 // ===== TODO 3 : LE CLIC REMONTE EN DOUCEUR =====
-// Au clic sur boutonRetourHaut : window.scrollTo avec top: 0 et behavior: 'smooth'.
-
+// Au clic sur boutonRetourHaut : window.scrollTo avec top: 0 and behavior: 'smooth'.
+boutonRetourHaut.addEventListener('click', () => {
+   window.scrollTo({ top: 0, behavior: 'smooth' });
+});
 
 // ===== TODO 4 : LE MENU INDIQUE LA SECTION VISIBLE =====
 // Écrivez une fonction majMenuActif() : trouvez la dernière section dont
@@ -36,12 +44,42 @@ const LARGEUR_ORDINATEUR = 700; // même valeur que la media query du CSS
 // puis posez la classe « actif » ET aria-current="true" sur le lien correspondant
 // (et retirez-les des autres liens).
 
+function majMenuActif() {
+   let sectionActive = null;
+   sections.forEach((section) => {
+      if (section.getBoundingClientRect().top <= entete.offsetHeight + 40) {
+         sectionActive = section;
+      }
+   });
 
+   liensMenu.forEach((lien) => {
+      const correspondASectionActive = sectionActive !== null && lien.getAttribute('href') === "#"+ sectionActive.id;
+      lien.classList.toggle('actif', correspondASectionActive);
+
+      if (correspondASectionActive) {
+         lien.setAttribute('aria-current', 'true');
+      } else {
+         lien.removeAttribute('aria-current');
+      }
+   });
+window.addEventListener('scroll', ()=>{
+   majMenuActif();
+});
+}
 // ===== TODO 5 : LE MENU BURGER (TÉLÉPHONE) =====
 // Clic sur boutonBurger : basculer la classe « ouvert » sur menu
 // et mettre à jour aria-expanded. Refermer le menu après un clic sur un lien
 // et avec la touche Échap.
+const burgerBtn = document.querySelector(".burger");
+const menuMobile = document.querySelector("#menu-principal");
 
+
+burgerBtn.addEventListener('click', ()=>{
+   // menuMobile.classList.toggle('ouvert');
+   console.log(burgerBtn);
+   const estOuvert = menuMobile.classList.toggle('ouvert');
+   burgerBtn.setAttribute('aria-expanded', String(estOuvert));
+})
 
 // ===== TODO 6 : LA FENÊTRE CHANGE DE TAILLE =====
 // Écrivez majLargeur() : écrire window.innerWidth dans affichageLargeur.

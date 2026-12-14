@@ -8,24 +8,33 @@
 // ===== ÉTAPE 1 : PARLER À LA CONSOLE =====
 // TODO 1 : affichez un message avec console.log(), puis un avertissement
 // avec console.warn() et une erreur avec console.error().
-
+console.log("Bienvenue sur le site de la parcelle ");
+console.warn("Mauvais");
+console.error("vous avez fait un erreur");
 
 // ===== ÉTAPE 2 : DES VARIABLES =====
 // TODO 2 : déclarez nomFerme (texte), nombreApprenants (nombre) et
 // recolteTerminee (booléen) avec const. Affichez leur type avec typeof.
 // Puis déclarez compteur avec let, augmentez-le de 1 et affichez-le.
 
+const nomFerme = "ferme connectée";
+const nombreApprenants = 20;
+const recolteTerminee = true;
 
+typeof nomFerme
 // ===== ÉTAPE 3 : UN MESSAGE D'ACCUEIL =====
 // TODO 3 : fabriquez une phrase avec un gabarit (accents graves) qui
 // utilise nomFerme et nombreApprenants, puis écrivez-la dans la page :
 //   document.querySelector("#message-accueil").textContent = ...
 
+const messageAcceuil = `Bienvenue a la ${nomFerme} de la digital Farming school nous avons ${nombreApprenants} Apprenants Voulez vous nous rejoindre ? `
+document.querySelector("#message-accueil").textContent = messageAcceuil;
 
 // ===== ÉTAPE 4 : LA DATE DU JOUR =====
 // TODO 4 : créez la date du jour avec new Date(), mettez-la en forme avec
 // toLocaleDateString("fr-FR", { ... }) et écrivez-la dans #date-du-jour.
-
+const Date = new Date("2026-11-30");
+const gg = toLocaleDateString("fr-Fr", {Date})
 
 // ===== ÉTAPE 5 : COMPTER LES JOURS AVANT LA RÉCOLTE =====
 // La date de la récolte vous est fournie (le 15 décembre 2026, à minuit).
@@ -35,11 +44,9 @@ const dateRecolte = new Date("2026-12-15T00:00:00");
 // de jours (entier) entre maintenant et dateCible, puis affichez le résultat
 // dans #jours-restants.
 
-
 // ===== ÉTAPE 6 : DES MESSAGES SELON LA SITUATION =====
 // TODO 6 : avec if / else if / else, écrivez dans #message-recolte un
 // message adapté, et mettez « jour » ou « jours » dans #unite-jours.
-
 
 // ===== ÉTAPES 7 ET 8 : ERREURS ET POINTS D'ARRÊT =====
 // TODO 7 : provoquez volontairement deux erreurs, lisez-les dans la

@@ -91,14 +91,14 @@ Complétez ensuite `js/script.js` (les numéros correspondent aux commentaires `
 ## Critères de réussite
 
 - [ ] Le bouton « Afficher les étapes » déroule et replie la liste, son texte change, et `aria-expanded` vaut `"true"` / `"false"` dans l'onglet Éléments.
-- [ ] A− et A+ changent la taille du texte, sans jamais dépasser les limites.
-- [ ] Le mode lecture se bascule à la souris **et** avec la touche `l`, `aria-pressed` suit.
-- [ ] Le calculateur se met à jour à chaque frappe, sans afficher `NaN` ni de valeur négative.
-- [ ] La description d'un matériau s'affiche au survol **et** quand on y arrive avec `Tab`.
-- [ ] `Échap` replie les étapes ; taper la lettre `l` dans le champ de surface ne déclenche rien.
-- [ ] L'envoi du formulaire ne recharge pas la page et affiche un message avec le prénom.
-- [ ] Le bouton d'astuce ne fonctionne qu'une fois (et son écouteur est retiré).
-- [ ] Aucun attribut `onclick=` dans le HTML ; la console ne montre aucune erreur.
+- [x] A− et A+ changent la taille du texte, sans jamais dépasser les limites.
+- [x] Le mode lecture se bascule à la souris **et** avec la touche `l`, `aria-pressed` suit.
+- [x] Le calculateur se met à jour à chaque frappe, sans afficher `NaN` ni de valeur négative.
+- [x] La description d'un matériau s'affiche au survol **et** quand on y arrive avec `Tab`.
+- [x] `Échap` replie les étapes ; taper la lettre `l` dans le champ de surface ne déclenche rien.
+- [x] L'envoi du formulaire ne recharge pas la page et affiche un message avec le prénom.
+- [x] Le bouton d'astuce ne fonctionne qu'une fois (et son écouteur est retiré).
+- [x] Aucun attribut `onclick=` dans le HTML ; la console ne montre aucune erreur.
 
 ## Indices
 

@@ -7,16 +7,24 @@
 // TODO 1 : sélectionnez le titre de la fiche (#titre-fiche) avec
 // document.querySelector, rangez-le dans une constante, affichez-le avec
 // console.log, puis changez son texte avec textContent.
+const titre = document.querySelector("#titre-fiche");
+console.log(titre);
+document.querySelector("#titre-fiche").textContent = "The Tomate"
 
 
 // ===== ÉTAPE 2 : SÉLECTIONNER PLUSIEURS ÉLÉMENTS =====
 // TODO 2 : sélectionnez tous les <li> de la liste des caractéristiques avec
 // querySelectorAll, affichez leur nombre, puis parcourez-les avec forEach.
-
+const caracteristiques = document.querySelectorAll("li");
+console.log(caracteristiques);
+const array = caracteristiques;
+array.forEach((caracteristique) => console.log(caracteristique));
 
 // ===== ÉTAPE 3 : LES CLASSES =====
 // TODO 3 : avec classList, mettez le premier <li> en avant, affichez le
 // conseil caché (#conseil), puis testez toggle et contains.
+
+
 
 
 // ===== ÉTAPE 4 : LES ATTRIBUTS ET LES DONNÉES =====
